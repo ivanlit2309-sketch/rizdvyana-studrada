@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b13">
+  <meta name="description" content="Святкова різдвяна сторінка Студентської ради соціально-гуманітарного факультету.">
+  <title>Різдвяна казка | Студентська рада</title>
+  <style>
+    :root {
+      --forest: #071b13;
+      --forest-2: #0b2a1d;
+      --forest-3: #10452f;
+      --gold: #f4d46b;
+      --gold-light: #fff1a9;
+      --red: #a80e21;
+      --cream: #fff8e8;
+      --muted: #d6dfd4;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--forest); }
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--cream);
+      font-family: var(--sans);
+      background:
+        radial-gradient(ellipse at 50% 32%, rgba(28, 103, 65, .30), transparent 52%),
+        radial-gradient(circle at 8% 58%, rgba(180, 28, 39, .10), transparent 24%),
+        linear-gradient(180deg, #07170f 0%, #0a261a 45%, #06170f 100%);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .16;
+      background-image:
+        radial-gradient(1px 1px at 12% 20%, #fff4c2 99%, transparent),
+        radial-gradient(1px 1px at 77% 36%, #fff4c2 99%, transparent),
+        radial-gradient(1px 1px at 42% 78%, #fff4c2 99%, transparent),
+        radial-gradient(1.5px 1.5px at 88% 84%, #fff4c2 99%, transparent);
+      background-size: 190px 190px, 240px 240px, 280px 280px, 330px 330px;
+    }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    /* Сніг розташований над фоном, але не перехоплює натискання. */
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      overflow: hidden;
+      pointer-events: none;
+      contain: strict;
+    }
+    .snowflake {
+      position: absolute;
+      top: -8vh;
+      color: rgba(255, 255, 240, .88);
+      text-shadow: 0 0 9px rgba(255,255,255,.5);
+      user-select: none;
+      animation: snowfall linear infinite;
+      will-change: transform;
+    }
+    @keyframes snowfall {
+      0% { transform: translate3d(0, -5vh, 0) rotate(0deg); }
+      100% { transform: translate3d(var(--drift), 112vh, 0) rotate(340deg); }
+    }
+
+    .hero {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      line-height: 0;
+      isolation: isolate;
+      background: #07170f;
+    }
+    .hero img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: clamp(35px, 8vw, 115px);
+      background: linear-gradient(180deg, transparent, #092117 92%);
+      pointer-events: none;
+    }
+
+    main, footer { position: relative; z-index: 1; }
+    .intro {
+      width: min(92%, 860px);
+      margin: 0 auto;
+      padding: clamp(26px, 4vw, 48px) 0 0;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 13px;
+      color: var(--gold-light);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before, .eyebrow::after {
+      content: "✦";
+      color: var(--gold);
+      font-size: .9rem;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    .intro h1 {
+      margin: 0;
+      color: #fff5d8;
+      font-family: var(--serif);
+      font-size: clamp(2rem, 5.2vw, 3.7rem);
+      font-weight: 500;
+      line-height: 1.08;
+      text-shadow: 0 3px 22px rgba(238, 179, 56, .18);
+    }
+    .intro p {
+      max-width: 620px;
+      margin: 15px auto 0;
+      color: #d8e2d7;
+      font-size: clamp(.93rem, 1.5vw, 1.05rem);
+      line-height: 1.65;
+    }
+
+    .ornament-section {
+      position: relative;
+      padding: 5px 16px clamp(36px, 6vw, 72px);
+      text-align: center;
+    }
+    .ornament-section::before {
+      content: "";
+      position: absolute;
+      top: 8%;
+      left: 50%;
+      width: min(85vw, 700px);
+      aspect-ratio: 1;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(196, 25, 42, .13), rgba(8, 40, 25, 0) 68%);
+      filter: blur(18px);
+      pointer-events: none;
+    }
+    .ornament-stage {
+      position: relative;
+      width: min(88vw, 590px);
+      aspect-ratio: 1230 / 1278;
+      margin: 0 auto;
+      isolation: isolate;
+    }
+    .ornament-image {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 35px rgba(0,0,0,.35));
+      user-select: none;
+      pointer-events: none;
+    }
+    .ornament-menu {
+      position: absolute;
+      z-index: 2;
+      top: 64%;
+      left: 50%;
+      display: grid;
+      width: 55%;
+      gap: clamp(7px, 1.5vw, 12px);
+      transform: translate(-50%, -50%);
+    }
+
+    /* Глянцеві зелені кнопки із золотою окантовкою — за мотивами прикладу з архіву. */
+    .gold-button {
+      position: relative;
+      display: inline-flex;
+      min-height: clamp(34px, 6.2vw, 49px);
+      align-items: center;
+      justify-content: center;
+      padding: 8px 13px;
+      overflow: hidden;
+      border: 2px solid #e9c951;
+      border-radius: 999px;
+      color: #fff7d6;
+      background:
+        radial-gradient(ellipse at 50% 18%, rgba(0, 220, 179, .58), transparent 60%),
+        linear-gradient(180deg, #08734f 0%, #00523a 46%, #003321 100%);
+      box-shadow:
+        inset 0 1px 2px rgba(255,255,255,.78),
+        inset 0 -4px 7px rgba(0,0,0,.42),
+        0 0 0 2px rgba(255, 224, 101, .18),
+        0 5px 12px rgba(0,0,0,.4),
+        0 0 17px rgba(28, 218, 165, .16);
+      font: 700 clamp(.72rem, 1.9vw, .98rem)/1.1 var(--sans);
+      letter-spacing: .025em;
+      text-align: center;
+      text-decoration: none;
+      text-shadow: 0 1px 3px rgba(0,0,0,.7);
+      cursor: pointer;
+      transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+    }
+    .gold-button::before {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border: 1px solid rgba(255, 238, 158, .48);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+    .gold-button::after {
+      content: "";
+      position: absolute;
+      top: -80%;
+      left: -35%;
+      width: 42%;
+      height: 260%;
+      transform: rotate(28deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.2), transparent);
+      transition: left .45s ease;
+      pointer-events: none;
+    }
+    .gold-button:hover, .gold-button:focus-visible {
+      z-index: 3;
+      transform: translateY(-2px) scale(1.025);
+      filter: brightness(1.13);
+      box-shadow:
+        inset 0 1px 2px rgba(255,255,255,.9),
+        inset 0 -4px 7px rgba(0,0,0,.38),
+        0 0 0 2px rgba(255, 224, 101, .28),
+        0 8px 20px rgba(0,0,0,.45),
+        0 0 23px rgba(28, 218, 165, .38);
+      outline: none;
+    }
+    .gold-button:hover::after { left: 115%; }
+    .gold-button:active { transform: translateY(0) scale(.99); }
+
+    .section-wrap {
+      width: min(92%, 1080px);
+      margin: 0 auto;
+      padding: 0 0 clamp(48px, 7vw, 82px);
+    }
+    .section-heading {
+      margin: 0 0 23px;
+      color: #fff3d4;
+      font: 500 clamp(1.8rem, 4vw, 2.55rem)/1.1 var(--serif);
+      text-align: center;
+    }
+    .section-heading span { color: var(--gold); }
+
+    .cinema-card {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(23px, 4vw, 42px);
+      border: 1px solid rgba(244, 212, 107, .55);
+      border-radius: 27px;
+      background:
+        radial-gradient(ellipse at 90% 0%, rgba(205, 36, 52, .25), transparent 45%),
+        linear-gradient(135deg, rgba(17, 73, 48, .97), rgba(6, 34, 23, .97));
+      box-shadow: 0 18px 48px rgba(0,0,0,.25), inset 0 1px rgba(255,255,255,.08);
+    }
+    .cinema-card::after {
+      content: "✦";
+      position: absolute;
+      top: 13px;
+      right: 23px;
+      color: rgba(255, 225, 139, .32);
+      font-size: 3rem;
+      pointer-events: none;
+    }
+    .cinema-topline {
+      margin-bottom: 9px;
+      color: var(--gold);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .cinema-card h2 {
+      margin: 0 0 14px;
+      color: #fff3d7;
+      font: 500 clamp(1.8rem, 4vw, 2.6rem)/1.1 var(--serif);
+    }
+    .cinema-lead {
+      max-width: 760px;
+      margin-bottom: 24px;
+      color: #e0e9dc;
+      font-size: clamp(.95rem, 1.8vw, 1.08rem);
+      line-height: 1.7;
+    }
+    .cinema-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .action-tile {
+      display: flex;
+      min-height: 100%;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 17px;
+      background: rgba(0,0,0,.14);
+    }
+    .action-icon { margin-bottom: 9px; font-size: 1.55rem; }
+    .action-tile h3 {
+      margin: 0 0 7px;
+      color: #ffedba;
+      font: 600 1.12rem var(--serif);
+    }
+    .action-tile p {
+      flex: 1;
+      margin-bottom: 15px;
+      color: #d3dfd2;
+      font-size: .9rem;
+      line-height: 1.55;
+    }
+    .text-link {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border: 1px solid rgba(255, 225, 139, .7);
+      border-radius: 999px;
+      color: #fff0c8;
+      background: rgba(5, 25, 17, .42);
+      font-size: .88rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+    }
+    .text-link:hover, .text-link:focus-visible {
+      transform: translateY(-2px);
+      background: rgba(12, 107, 70, .65);
+      box-shadow: 0 0 18px rgba(239, 208, 106, .16);
+      outline: none;
+    }
+
+    .easter-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 25px;
+      overflow: hidden;
+      padding: clamp(24px, 4vw, 42px);
+      border: 1px solid rgba(244, 212, 107, .58);
+      border-radius: 25px;
+      background:
+        radial-gradient(circle at 88% 45%, rgba(244, 204, 82, .19), transparent 28%),
+        linear-gradient(120deg, #751629 0%, #4d1020 48%, #2d0c19 100%);
+      box-shadow: 0 18px 42px rgba(0,0,0,.24);
+    }
+    .easter-copy { position: relative; z-index: 1; }
+    .easter-kicker {
+      margin-bottom: 8px;
+      color: #ffdc7c;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    .easter-card h2 {
+      margin: 0 0 11px;
+      color: #fff0d7;
+      font: 500 clamp(1.75rem, 3.6vw, 2.45rem)/1.1 var(--serif);
+    }
+    .easter-card p {
+      max-width: 650px;
+      margin: 0 0 20px;
+      color: #f0dfe0;
+      font-size: .97rem;
+      line-height: 1.65;
+    }
+    .easter-card .gold-button {
+      min-height: 47px;
+      padding-inline: 23px;
+      border-color: #ffe28b;
+      background:
+        radial-gradient(ellipse at 50% 18%, rgba(255, 236, 143, .85), transparent 66%),
+        linear-gradient(180deg, #bb7b17 0%, #88500b 55%, #603607 100%);
+      color: #fff9e6;
+    }
+    .gift-art {
+      position: relative;
+      z-index: 0;
+      width: clamp(90px, 16vw, 155px);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 232, 161, .35);
+      border-radius: 28px;
+      background: rgba(255, 221, 126, .08);
+      box-shadow: inset 0 0 35px rgba(255, 221, 126, .08), 0 0 38px rgba(0,0,0,.12);
+      font-size: clamp(3.4rem, 8vw, 5.4rem);
+      transform: rotate(7deg);
+    }
+
+    footer {
+      padding: 28px 18px 25px;
+      border-top: 1px solid rgba(244, 212, 107, .28);
+      background: linear-gradient(180deg, rgba(3, 17, 11, .56), rgba(2, 12, 8, .96));
+    }
+    .footer-inner {
+      display: flex;
+      width: min(100%, 1080px);
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      margin: 0 auto;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+    .footer-logo-frame {
+      flex: 0 0 auto;
+      width: 82px;
+      aspect-ratio: 1;
+      overflow: hidden;
+      border: 2px solid #d6b74e;
+      border-radius: 19px;
+      background: #050806;
+      box-shadow: 0 0 0 4px rgba(244, 212, 107, .08), 0 7px 20px rgba(0,0,0,.36);
+    }
+    .footer-logo-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .footer-copy { max-width: 560px; }
+    .footer-copy strong {
+      display: block;
+      margin-bottom: 5px;
+      color: #ffe7a0;
+      font-family: var(--serif);
+      font-size: 1.06rem;
+      font-weight: 500;
+    }
+    .footer-copy p {
+      margin: 0;
+      color: #bfcdbf;
+      font-size: .83rem;
+      line-height: 1.55;
+    }
+    .idea-button {
+      flex: 0 0 auto;
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border: 1px solid #ffe18b;
+      border-radius: 999px;
+      color: #2b1b05;
+      background: linear-gradient(180deg, #ffe89b, #d5a83d);
+      box-shadow: 0 4px 18px rgba(220, 173, 66, .2), inset 0 1px rgba(255,255,255,.7);
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform .2s ease, filter .2s ease;
+    }
+    .idea-button:hover, .idea-button:focus-visible { transform: translateY(-2px); filter: brightness(1.08); outline: none; }
+    .footer-note {
+      width: min(100%, 1080px);
+      margin: 20px auto 0;
+      padding-top: 15px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      color: #839487;
+      font-size: .72rem;
+      text-align: center;
+    }
+
+    /* Повноекранне вікно для внутрішніх сторінок. */
+    .site-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      visibility: hidden;
+      place-items: stretch;
+      opacity: 0;
+      background: rgba(1, 8, 5, .92);
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+      transition: opacity .32s ease, visibility .32s ease;
+    }
+    .site-modal.is-open {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 100dvh;
+      overflow: hidden;
+      background: #fff;
+      transform: scale(.985);
+      transition: transform .32s ease;
+    }
+    .site-modal.is-open .modal-panel { transform: scale(1); }
+    .modal-frame {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 100dvh;
+      border: 0;
+      background: #fff;
+    }
+    .modal-home {
+      position: absolute;
+      z-index: 5;
+      top: max(14px, env(safe-area-inset-top));
+      left: max(14px, env(safe-area-inset-left));
+      display: inline-flex;
+      min-height: 47px;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 16px 9px 12px;
+      border: 1px solid rgba(255, 234, 164, .95);
+      border-radius: 999px;
+      color: #fff8e7;
+      background: linear-gradient(180deg, rgba(9, 79, 53, .96), rgba(3, 36, 24, .97));
+      box-shadow: 0 6px 22px rgba(0,0,0,.35), inset 0 1px rgba(255,255,255,.2);
+      font: 700 .86rem var(--sans);
+      cursor: pointer;
+      transition: transform .2s ease, filter .2s ease;
+    }
+    .modal-home:hover, .modal-home:focus-visible { transform: translateY(-2px); filter: brightness(1.12); outline: 2px solid rgba(255,255,255,.7); outline-offset: 3px; }
+    .modal-home svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .modal-external, .modal-language {
+      position: absolute;
+      z-index: 5;
+      top: max(14px, env(safe-area-inset-top));
+      right: max(14px, env(safe-area-inset-right));
+      display: none;
+      min-height: 43px;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border: 1px solid rgba(255, 234, 164, .88);
+      border-radius: 999px;
+      color: #fff8e7;
+      background: linear-gradient(180deg, rgba(9, 79, 53, .96), rgba(3, 36, 24, .97));
+      box-shadow: 0 6px 22px rgba(0,0,0,.35), inset 0 1px rgba(255,255,255,.2);
+      font: 700 .82rem var(--sans);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .modal-external:hover, .modal-external:focus-visible,
+    .modal-language:hover, .modal-language:focus-visible { filter: brightness(1.15); outline: 2px solid rgba(255,255,255,.7); outline-offset: 3px; }
+
+    /* Підказка про мову Padlet відкривається поверх вбудованої дошки. */
+    .language-help[hidden] { display: none; }
+    .language-help:not([hidden]) {
+      position: absolute;
+      z-index: 8;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      overflow-y: auto;
+      padding: 24px;
+      background: rgba(2, 10, 7, .82);
+      backdrop-filter: blur(8px);
+    }
+    .language-help-card {
+      position: relative;
+      width: min(100%, 680px);
+      max-height: min(84dvh, 760px);
+      overflow-y: auto;
+      padding: clamp(26px, 5vw, 46px);
+      border: 1px solid rgba(229, 197, 103, .85);
+      border-radius: 25px;
+      color: #fdf6e5;
+      background:
+        radial-gradient(circle at 90% 0%, rgba(32, 125, 81, .34), transparent 36%),
+        linear-gradient(145deg, #0a2c1d, #071b13 72%);
+      box-shadow: 0 24px 80px rgba(0,0,0,.52), inset 0 1px rgba(255,255,255,.09);
+    }
+    .language-help-card h2 {
+      margin: 0 42px 18px 0;
+      color: #ffe7a1;
+      font: 600 clamp(1.35rem, 3.5vw, 1.9rem)/1.25 var(--serif);
+    }
+    .language-help-card p,
+    .language-help-card li {
+      color: #e2eadf;
+      font-size: clamp(.94rem, 2vw, 1.02rem);
+      line-height: 1.7;
+    }
+    .language-help-card ul { margin: 12px 0 18px; padding-left: 1.35rem; }
+    .language-help-card li + li { margin-top: 10px; }
+    .language-help-card strong { color: #fff0bd; }
+    .language-help-card .language-thanks { margin: 20px 0 0; color: #ffe7a1; font-weight: 700; }
+    .language-help-close {
+      position: absolute;
+      top: 17px;
+      right: 17px;
+      display: inline-flex;
+      min-height: 39px;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 13px;
+      border: 1px solid rgba(255, 234, 164, .8);
+      border-radius: 999px;
+      color: #fff8e7;
+      background: rgba(255,255,255,.08);
+      font: 700 .8rem var(--sans);
+      cursor: pointer;
+    }
+    .language-help-close:hover, .language-help-close:focus-visible { background: rgba(255,255,255,.16); outline: 2px solid rgba(255,255,255,.7); outline-offset: 2px; }
+    .modal-placeholder {
+      display: none;
+      width: 100%;
+      height: 100%;
+      min-height: 100dvh;
+      align-items: center;
+      justify-content: center;
+      padding: 90px 24px 28px;
+      color: #fff3d9;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(21, 112, 73, .35), transparent 40%),
+        linear-gradient(145deg, #071c13, #103b29 58%, #07170f);
+      text-align: center;
+    }
+    .site-modal.is-placeholder .modal-frame { display: none; }
+    .site-modal.is-placeholder .modal-placeholder { display: flex; }
+    .placeholder-content { max-width: 510px; }
+    .placeholder-content .placeholder-star { color: var(--gold); font-size: 3rem; }
+    .placeholder-content h2 { margin: 12px 0; font: 500 clamp(1.8rem, 5vw, 2.8rem) var(--serif); }
+    .placeholder-content p { color: #d5e0d5; line-height: 1.7; }
+    .placeholder-content small { color: #a9bba9; }
+
+    @media (max-width: 680px) {
+      .intro { padding-top: 20px; }
+      .intro p { max-width: 430px; }
+      .ornament-stage { width: min(96vw, 510px); }
+      .ornament-menu { width: 59%; top: 64%; gap: 7px; }
+      .gold-button { min-height: 34px; padding: 6px 9px; border-width: 1.5px; }
+      .cinema-actions { grid-template-columns: 1fr; }
+      .action-tile { padding: 16px; }
+      .easter-card { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+      .gift-art { width: 78px; border-radius: 20px; font-size: 2.8rem; }
+      .footer-inner { flex-direction: column; align-items: stretch; text-align: center; }
+      .footer-brand { flex-direction: column; }
+      .footer-copy { max-width: 480px; }
+      .idea-button { align-self: center; min-width: min(100%, 250px); }
+    }
+    @media (max-width: 480px) {
+      .modal-home { min-height: 40px; gap: 6px; padding: 7px 10px 7px 9px; font-size: .75rem; }
+      .modal-home svg { width: 16px; height: 16px; }
+      .modal-external, .modal-language { min-height: 39px; padding: 7px 10px; font-size: .72rem; }
+      .language-help:not([hidden]) { padding: 14px; }
+      .language-help-card { border-radius: 19px; }
+      .language-help-close { top: 12px; right: 12px; min-height: 35px; padding: 6px 10px; }
+    }
+    @media (max-width: 390px) {
+      .ornament-stage { width: 100%; }
+      .ornament-menu { width: 60%; gap: 6px; top: 64%; }
+      .gold-button { min-height: 31px; padding: 5px 7px; font-size: .68rem; }
+      .easter-card { grid-template-columns: 1fr; }
+      .gift-art { position: absolute; right: 18px; top: 20px; width: 62px; opacity: .45; }
+      .easter-copy { padding-right: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .snow-layer { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+
+  <header class="hero">
+    <!-- ШЛЯХ ДО БАНЕРА З АРХІВУ: замініть назву файлу або шлях, якщо зображення лежатиме в іншій папці. -->
+    <img src="./БАНЕР.png" alt="Святковий різдвяний банер Студентської ради" fetchpriority="high">
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="pageTitle">
+      <div class="eyebrow">Святкова сторінка студентської ради</div>
+      <h1 id="pageTitle">Місце, де живе різдвяне диво</h1>
+      <p>Трохи тепла, святкового настрою та приємних сюрпризів для кожного. Обирай свою пригоду на чарівній ялинковій кульці!</p>
+    </section>
+
+    <section class="ornament-section" aria-label="Головне святкове меню">
+      <div class="ornament-stage">
+        <!-- ШЛЯХ ДО КУЛЬКИ З АРХІВУ: файл із прозорим фоном, рекомендовано зберігати його поруч з index.html. -->
+        <img class="ornament-image" src="./Розкішна червона ялинкова прикраса з бантом.png" alt="Велика червона ялинкова кулька з атласним бантом" draggable="false">
+
+        <nav class="ornament-menu" aria-label="Навігація святкового сайту">
+          <!-- Сторінка «Тепла ялинка» відкривається у повноекранному вікні. -->
+          <a class="gold-button" href="https://ivanlit2309-sketch.github.io/tepla-yalynka/?utm_source=chatgpt.com" data-modal-link data-modal-title="🎄 Ялиночка">🎄 Ялиночка</a>
+          <!-- ЗАМІНІТЬ href="#" на адресу сторінки «Таємний Санта». -->
+          <a class="gold-button" href="https://ivanlit2309-sketch.github.io/santa/" data-modal-link data-modal-title="📥 Таємний Санта">📥 Таємний Санта</a>
+          <!-- Вбудована сторінка інтерактивної етнографічної мапи з файлу podorozh.html. -->
+          <a class="gold-button" href="./podorozh.html" data-modal-link data-modal-title="🗺️ Різдвяна подорож Україною">🗺️ Подорож</a>
+          <!-- Стрічка Padlet відкривається у вбудованому повноекранному вікні. -->
+          <a class="gold-button" href="https://padlet.com/ivanlit2309/padlet-s025xg5p8oxl39ixcj9c" data-modal-link data-modal-title="📢 Стрічка">📢 Стрічка</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section-wrap" aria-labelledby="cinemaTitle">
+      <div class="section-heading"><span>✧</span> Час для затишку <span>✧</span></div>
+      <div class="cinema-card">
+        <div class="cinema-topline">Попкорн, плед і святковий настрій</div>
+        <h2 id="cinemaTitle">Кіновечір</h2>
+        <p class="cinema-lead">Зимові канікули створені для теплих історій, магії кіно та вечорів у гарній компанії. Ми підготували дещо особливе — обирай, що тобі до душі!</p>
+        <div class="cinema-actions">
+          <article class="action-tile">
+            <div class="action-icon" aria-hidden="true">🎬</div>
+            <h3>Що подивитися на канікулах?</h3>
+            <p>Зазирни до нашої добірки фільмів: там знайдуться історії для святкового настрою, сміху й зимового затишку.</p>
+            <!-- Добірка фільмів відкривається у вбудованому повноекранному вікні. -->
+            <a class="text-link" href="./kinodobirka.html" data-modal-link data-modal-title="🎬 Кіно під плед — різдвяна добірка">Переглянути добірку <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="action-tile">
+            <div class="action-icon" aria-hidden="true">🍿</div>
+            <h3>Дивимося разом!</h3>
+            <p>Плануємо спільний перегляд святкової кінострічки. Стеж за новинами на сторінці студради, щоб не пропустити дату й деталі.</p>
+            <!-- Linktree відкривається без вбудовування — в окремій вкладці браузера. -->
+            <a class="text-link" href="https://linktr.ee/stud.shf.bspu" target="_blank" rel="noopener noreferrer">Стежити за новинами <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap" aria-labelledby="easterTitle">
+      <div class="easter-card">
+        <div class="easter-copy">
+          <div class="easter-kicker">Тсс… тут щось заховано!</div>
+          <h2 id="easterTitle">Новорічні пасхалки</h2>
+          <p>У святковому світі є маленькі таємниці. Перевір свої детективні здібності, уважно досліди сайт і знайди всі приховані новорічні пасхалки. Готовий до полювання?</p>
+          <!-- Новорічний квест відкривається у вбудованому повноекранному вікні. -->
+          <a class="gold-button" href="https://ivanlit2309-sketch.github.io/bdpu-christmas-game/" data-modal-link data-modal-title="Новорічний квест">Розпочати пошуки <span aria-hidden="true">✦</span></a>
+        </div>
+        <div class="gift-art" aria-hidden="true">🎁</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo-frame">
+          <!-- ШЛЯХ ДО ЛОГОТИПА З АРХІВУ: за потреби замініть src на власний файл. -->
+          <img src="./ЛОГОТИП.jpg" alt="Логотип Студентської ради" loading="lazy">
+        </div>
+        <div class="footer-copy">
+          <strong>З теплом і святковим настроєм ♥</strong>
+          <p>Створено Студентською радою соціально-гуманітарного факультету.<br>Розробники: Литовський Іван та Немченко Мілана.</p>
+        </div>
+      </div>
+      <!-- Посилання на Google Форму для пропозицій; форма відкривається в новій вкладці. -->
+      <a class="idea-button" href="https://forms.gle/Pfb56MuqiAYVxNGy7" target="_blank" rel="noopener noreferrer">
+        <span aria-hidden="true">✧</span> Запропонувати ідею
+      </a>
+    </div>
+    <div class="footer-note">Нехай ця зима буде сповнена світла, добрих зустрічей і маленьких див ✨</div>
+  </footer>
+
+  <!-- Повноекранне вікно. Для внутрішніх сторінок використовується iframe; кнопка з будиночком повертає на головну. -->
+  <div class="site-modal" id="siteModal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-label="Перегляд сторінки">
+      <button class="modal-home" id="homeButton" type="button" aria-label="Повернутися на головну сторінку">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"></path><path d="M5.5 9.5V21h13V9.5"></path><path d="M9.5 21v-7h5v7"></path></svg>
+        <span>На головну</span>
+      </button>
+      <!-- Запасне пряме посилання на зовнішні сайти, які можуть забороняти вбудовування в iframe. -->
+      <a class="modal-external" id="modalExternal" href="#" target="_blank" rel="noopener noreferrer" hidden>Відкрити окремо ↗</a>
+      <button class="modal-language" id="languageHelpButton" type="button" aria-haspopup="dialog" aria-controls="languageHelp" hidden>Налаштування мови</button>
+      <iframe class="modal-frame" id="modalFrame" title="Вміст внутрішньої сторінки" src="about:blank" allow="fullscreen"></iframe>
+      <div class="language-help" id="languageHelp" role="dialog" aria-modal="true" aria-labelledby="languageHelpTitle" hidden>
+        <section class="language-help-card">
+          <button class="language-help-close" id="languageHelpClose" type="button">Зрозуміло</button>
+          <h2 id="languageHelpTitle">💡 Підказка щодо мови інтерфейсу</h2>
+          <p>Друзі, якщо кнопки та час на дошці відображаються іншою мовою (наприклад, російською чи англійською), це легко виправити! Мова кнопок залежить не від налаштувань сайту, а від налаштувань вашого пристрою:</p>
+          <ul>
+            <li><strong>Якщо ви увійшли в акаунт Padlet:</strong> інтерфейс підлаштується під мову вашого профілю.</li>
+            <li><strong>Якщо ви переглядаєте дошку як гість:</strong> просто перемістіть <strong>українську мову</strong> на перше місце у списку мов вашого браузера.</li>
+          </ul>
+          <p class="language-thanks">Дякуємо, що ви з нами! 🇺🇦</p>
+        </section>
+      </div>
+      <div class="modal-placeholder" id="modalPlaceholder">
+        <div class="placeholder-content">
+          <div class="placeholder-star" aria-hidden="true">✦</div>
+          <h2 id="placeholderTitle">Сторінка готується до свята</h2>
+          <p>Це місце вже чекає на свою історію. Додайте адресу сторінки в атрибут <strong>href</strong> відповідної кнопки в index.html — і вона відкриватиметься тут на весь екран.</p>
+          <small>Скористайтеся кнопкою з будиночком, щоб повернутися на головну.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      // Легка анімація снігу. Кількість пластівців зменшена на вузьких екранах.
+      const snowLayer = document.getElementById("snowLayer");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (snowLayer && !reduceMotion) {
+        const count = window.innerWidth < 600 ? 24 : 48;
+        for (let i = 0; i < count; i += 1) {
+          const flake = document.createElement("span");
+          flake.className = "snowflake";
+          flake.textContent = Math.random() > 0.55 ? "❄" : "·";
+          flake.style.left = `${Math.random() * 100}%`;
+          flake.style.fontSize = `${7 + Math.random() * 10}px`;
+          flake.style.opacity = `${0.28 + Math.random() * 0.62}`;
+          flake.style.animationDuration = `${10 + Math.random() * 15}s`;
+          flake.style.animationDelay = `${-Math.random() * 24}s`;
+          flake.style.setProperty("--drift", `${Math.round(Math.random() * 100 - 50)}px`);
+          snowLayer.appendChild(flake);
+        }
+      }
+
+      const modal = document.getElementById("siteModal");
+      const frame = document.getElementById("modalFrame");
+      const placeholder = document.getElementById("modalPlaceholder");
+      const placeholderTitle = document.getElementById("placeholderTitle");
+      const homeButton = document.getElementById("homeButton");
+      const externalLink = document.getElementById("modalExternal");
+      const languageHelpButton = document.getElementById("languageHelpButton");
+      const languageHelp = document.getElementById("languageHelp");
+      const languageHelpClose = document.getElementById("languageHelpClose");
+      let previousFocus = null;
+
+      function hideLanguageHelp(restoreFocus = false) {
+        languageHelp.hidden = true;
+        if (restoreFocus && !languageHelpButton.hidden) {
+          languageHelpButton.focus({ preventScroll: true });
+        }
+      }
+
+      function openModal(url, title) {
+        previousFocus = document.activeElement;
+        placeholderTitle.textContent = title || "Святкова сторінка";
+
+        // href="#" залишено як безпечну заглушку: показуємо пояснення замість завантаження головної в iframe.
+        const isPlaceholder = !url || url === "#" || url.trim() === "";
+        modal.classList.toggle("is-placeholder", isPlaceholder);
+
+        // Для зовнішніх сайтів показуємо запасний перехід, а для Padlet — підказку про мову.
+        hideLanguageHelp(false);
+        let resolvedUrl = "";
+        let isExternal = false;
+        let isPadlet = false;
+        if (!isPlaceholder) {
+          try {
+            const parsedUrl = new URL(url, window.location.href);
+            resolvedUrl = parsedUrl.href;
+            isExternal = (parsedUrl.protocol === "https:" || parsedUrl.protocol === "http:") &&
+              parsedUrl.origin !== window.location.origin;
+            isPadlet = parsedUrl.hostname === "padlet.com" || parsedUrl.hostname.endsWith(".padlet.com");
+          } catch (error) {
+            resolvedUrl = url;
+          }
+        }
+        externalLink.href = isExternal ? resolvedUrl : "#";
+        externalLink.style.display = isExternal && !isPadlet ? "inline-flex" : "none";
+        externalLink.hidden = !isExternal || isPadlet;
+        languageHelpButton.style.display = isPadlet ? "inline-flex" : "none";
+        languageHelpButton.hidden = !isPadlet;
+
+        if (isPlaceholder) {
+          frame.src = "about:blank";
+        } else {
+          frame.src = resolvedUrl || url;
+        }
+
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        homeButton.focus({ preventScroll: true });
+      }
+
+      function closeModal() {
+        if (!modal.classList.contains("is-open")) return;
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        externalLink.style.display = "none";
+        externalLink.hidden = true;
+        languageHelpButton.style.display = "none";
+        languageHelpButton.hidden = true;
+        hideLanguageHelp(false);
+        document.body.style.overflow = "";
+        // Вивантажуємо попередню сторінку після завершення анімації закриття.
+        window.setTimeout(() => {
+          if (!modal.classList.contains("is-open")) frame.src = "about:blank";
+        }, 340);
+        if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus({ preventScroll: true });
+      }
+
+      document.addEventListener("click", (event) => {
+        const link = event.target.closest("a[data-modal-link]");
+        if (!link) return;
+        event.preventDefault();
+        openModal(link.getAttribute("href"), link.dataset.modalTitle || link.textContent.trim());
+      });
+
+      homeButton.addEventListener("click", closeModal);
+      languageHelpButton.addEventListener("click", () => {
+        languageHelp.hidden = false;
+        languageHelpClose.focus({ preventScroll: true });
+      });
+      languageHelpClose.addEventListener("click", () => hideLanguageHelp(true));
+      languageHelp.addEventListener("click", (event) => {
+        if (event.target === languageHelp) hideLanguageHelp(true);
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        if (!languageHelp.hidden) hideLanguageHelp(true);
+        else closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>
